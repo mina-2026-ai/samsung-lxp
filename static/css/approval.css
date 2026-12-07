@@ -1,0 +1,742 @@
+/* =========================
+   승인 관리 (가입 승인 / 과정 승인)
+   ========================= */
+
+/* 목록 섹션 */
+.approval-list-section {
+    flex: 1.15;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+/* 상세 섹션 */
+.approval-detail-section {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.approval-detail-section h2,
+.approval-list-section h2 {
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--color-font-gray);
+}
+
+/* 검색 영역 */
+.approval-search {
+    margin-bottom: 20px;
+}
+
+.approval-search .search-input-wrapper input[type="search"] {
+    width: 100%;
+    padding: 10px 45px 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    height: 40px;
+}
+
+/* 처리상태 필터 */
+.status-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.status-checkboxes {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-filter label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    color: var(--color-font-gray);
+    cursor: pointer;
+}
+
+.status-filter input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+.sort-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    color: var(--color-font-gray);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-select:hover {
+    border-color: var(--color-primary);
+}
+
+/* 목록 테이블 */
+.approval-list-table {
+    overflow-y: auto;
+    max-height: calc(100vh - 400px);
+}
+
+.approval-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.approval-table thead {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-light-gray);
+    z-index: 10;
+}
+
+.approval-table th {
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-font-gray);
+    border-bottom: 2px solid #ddd;
+    white-space: nowrap;
+}
+
+.approval-table td {
+    padding: 12px 10px;
+    font-size: 14px;
+    color: var(--color-font-gray);
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+}
+
+.approval-table td.col-course {
+    text-align: left;
+}
+
+.approval-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.approval-table tbody tr:hover,
+.approval-table tbody tr.selected {
+    background-color: var(--color-light-primary);
+}
+
+.approval-table tbody tr.row-done td {
+    color: #999;
+}
+
+.approval-table .col-check {
+    width: 40px;
+}
+
+.approval-table .empty-row td {
+    padding: 40px 0;
+    color: var(--color-font-gray-light);
+    cursor: default;
+}
+
+/* =========================
+   적합도 등급 뱃지
+   ========================= */
+.fit-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* 아주 적합 - 파랑 */
+.fit-excellent {
+    background-color: #e6f0ff;
+    color: #0069FF;
+}
+
+/* 적합 - 초록 */
+.fit-good {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* 미적합 - 주황 */
+.fit-low {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+/* 부적합 - 빨강 */
+.fit-unfit {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* 미평가 - 회색 */
+.fit-none {
+    background-color: #f5f5f5;
+    color: #757575;
+}
+
+/* 적합도 퍼센트 텍스트 */
+.fit-percent {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.fit-percent.fit-excellent-text { color: #0069FF; }
+.fit-percent.fit-good-text      { color: #2e7d32; }
+.fit-percent.fit-low-text       { color: #f57c00; }
+.fit-percent.fit-unfit-text     { color: #c62828; }
+.fit-percent.fit-none-text      { color: #9e9e9e; }
+
+/* 잠정(면접 미평가) 표시 */
+.fit-provisional {
+    font-size: 11px;
+    color: var(--color-font-gray-light);
+    margin-left: 4px;
+}
+
+/* =========================
+   상세 - 적합도 요약 카드
+   ========================= */
+.fit-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background-color: var(--color-light-gray);
+    margin-bottom: 18px;
+    border-left: 5px solid #bdbdbd;
+}
+
+.fit-summary.is-excellent { background-color: #e6f0ff; border-left-color: #0069FF; }
+.fit-summary.is-good      { background-color: #e8f5e9; border-left-color: #2e7d32; }
+.fit-summary.is-low       { background-color: #fff3e0; border-left-color: #f57c00; }
+.fit-summary.is-unfit     { background-color: #ffebee; border-left-color: #c62828; }
+
+.fit-summary-score {
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 110px;
+}
+
+.fit-summary-score .num {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-font-gray);
+}
+
+.fit-summary-score .num .unit {
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+.fit-summary.is-excellent .num { color: #0069FF; }
+.fit-summary.is-good .num      { color: #2e7d32; }
+.fit-summary.is-low .num       { color: #f57c00; }
+.fit-summary.is-unfit .num     { color: #c62828; }
+
+.fit-summary-score .fit-badge {
+    margin-top: 8px;
+}
+
+.fit-summary-detail {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fit-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--color-font-gray);
+}
+
+.fit-summary-row .label {
+    width: 78px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.fit-summary-row .point {
+    width: 62px;
+    text-align: right;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.fit-summary-note {
+    font-size: 12px;
+    color: var(--color-font-gray);
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+/* 점수 막대 */
+.score-bar {
+    flex-grow: 1;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: #bdbdbd;
+    transition: width 0.4s ease;
+}
+
+.score-bar-fill.bar-excellent { background-color: #0069FF; }
+.score-bar-fill.bar-good      { background-color: #2e7d32; }
+.score-bar-fill.bar-low       { background-color: #f57c00; }
+.score-bar-fill.bar-unfit     { background-color: #c62828; }
+
+/* =========================
+   상세 - 신청자 기본정보
+   ========================= */
+.applicant-basic {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.applicant-photo {
+    flex-shrink: 0;
+}
+
+.applicant-photo img {
+    width: 120px;
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.applicant-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.applicant-info .info-row {
+    display: flex;
+    align-items: center;
+}
+
+.applicant-info .info-row .label {
+    width: 90px;
+    font-weight: 600;
+    color: var(--color-font-gray);
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.applicant-info .info-row .value {
+    color: var(--color-font-gray);
+    font-size: 13px;
+}
+
+/* =========================
+   상세 - 평가 테이블
+   ========================= */
+.eval-block {
+    margin-bottom: 18px;
+}
+
+.eval-block-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.eval-block-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-font-gray);
+}
+
+.eval-block-title .total {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: var(--color-font-gray);
+}
+
+.eval-table th {
+    background-color: var(--color-light-gray);
+    padding: 8px 10px;
+    font-weight: 600;
+    border: 1px solid var(--color-line-gray);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.eval-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--color-line-gray);
+    vertical-align: middle;
+}
+
+.eval-table td.col-item {
+    font-weight: 600;
+    width: 120px;
+}
+
+.eval-table td.col-alloc,
+.eval-table td.col-score {
+    text-align: center;
+    width: 60px;
+}
+
+.eval-table td.col-score {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.eval-table td.col-score.is-zero {
+    color: #c62828;
+}
+
+.eval-table td.col-basis {
+    color: var(--color-font-gray);
+    line-height: 1.5;
+}
+
+.eval-table td.col-basis .basis-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+    background-color: var(--color-light-primary);
+    color: var(--color-primary);
+}
+
+.eval-table td.col-basis .basis-tag.tag-warn {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.eval-table tfoot td {
+    background-color: #fafafa;
+    font-weight: 700;
+}
+
+/* 면접 점수 입력 */
+.eval-table select.interview-select {
+    width: 100%;
+    min-width: 120px;
+    padding: 5px 8px;
+    height: 32px;
+    font-size: 13px;
+}
+
+.interview-guide {
+    font-size: 12px;
+    color: var(--color-font-gray-light);
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.interview-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* =========================
+   상세 - 처리 영역
+   ========================= */
+.approval-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-line-gray);
+    margin-top: 5px;
+}
+
+.btn-approve {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-approve:hover {
+    background-color: #0056cc;
+}
+
+.btn-hold {
+    background-color: white;
+    color: #f57c00;
+    border: 1px solid #f57c00;
+}
+
+.btn-hold:hover {
+    background-color: #fff3e0;
+}
+
+.btn-reject {
+    background-color: white;
+    color: #c62828;
+    border: 1px solid #c62828;
+}
+
+.btn-reject:hover {
+    background-color: #ffebee;
+}
+
+/* 처리 결과 안내 */
+.process-result-box {
+    background-color: var(--color-light-gray);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 13px;
+    color: var(--color-font-gray);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.process-result-box .result-label {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+/* 상세 미선택 안내 */
+.detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    text-align: center;
+    line-height: 1.6;
+    gap: 10px;
+    color: var(--color-font-gray-light);
+    font-size: 14px;
+}
+
+/* =========================
+   반려 사유 모달
+   ========================= */
+.approval-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.approval-modal.show {
+    display: flex;
+}
+
+.approval-modal .modal-content {
+    background-color: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.approval-modal .modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--color-line-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.approval-modal .modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-font-gray);
+}
+
+.approval-modal .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-font-gray);
+    display: flex;
+    align-items: center;
+}
+
+.approval-modal .modal-body {
+    padding: 25px;
+}
+
+.approval-modal .modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid var(--color-line-gray);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.reject-target-box {
+    background-color: var(--color-light-primary);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--color-font-gray);
+    line-height: 1.6;
+}
+
+.reject-reason-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.reject-reason-list label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--color-font-gray);
+    cursor: pointer;
+}
+
+.approval-modal .form-group {
+    margin-bottom: 18px;
+}
+
+.approval-modal .form-group > label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-font-gray);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.approval-modal .form-group .required {
+    color: #c62828;
+    margin-left: 2px;
+}
+
+.approval-modal .form-group input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--color-font-gray);
+    outline: none;
+}
+
+.approval-modal .form-group input[type="text"]:disabled {
+    background-color: #f5f5f5;
+    color: #bbb;
+}
+
+.reject-notice-box {
+    background-color: #fff3e0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #e65100;
+    line-height: 1.6;
+}
+
+/* 상세 - 공통 텍스트 요소 */
+.approval-detail-section .detail-row {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.approval-detail-section .detail-row .detail-label {
+    min-width: 120px;
+    font-weight: 600;
+    color: var(--color-font-gray);
+    font-size: 14px;
+}
+
+.approval-detail-section .message-box {
+    background-color: var(--color-light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--color-font-gray);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   준비중 안내 (가입 승인 - 껍데기)
+   ========================= */
+.coming-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh - 220px);
+    gap: 14px;
+    text-align: center;
+}
+
+.coming-soon .cs-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-light-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+}
+
+.coming-soon h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-font-gray);
+}
+
+.coming-soon p {
+    font-size: 14px;
+    color: var(--color-font-gray-light);
+    line-height: 1.7;
+}
+

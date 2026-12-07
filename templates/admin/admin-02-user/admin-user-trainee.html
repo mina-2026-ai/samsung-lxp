@@ -47,6 +47,8 @@
                         <li class="submenu active_menu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user-trainee.html'">훈련생 관리</li>
                         <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user-instructor.html'">강사 관리</li>
                         <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user.html'">관리자 관리</li>
+                        <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/signup-approval.html'">가입 승인</li>
+                        <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/course-approval.html'">과정 승인</li>
                     </ul>
                 </li>
                 <li data-page="/templates/admin/admin-03-courses/admin-course-edu.html" onclick="handleMenuClick(this, '/templates/admin/admin-03-courses/admin-courses-edu.html')">
@@ -345,6 +347,20 @@
                     <div class="detail-row">
                         <span class="detail-label">졸업여부</span>
                         <span class="detail-value">졸업</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 경력 및 자격증 -->
+                <div class="detail-section">
+                    <h3>경력 및 자격증</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">등록 항목</span>
+                        <div class="detail-value career-readonly">
+                            <div><span class="career-tag">자격증</span>정보처리기사 · 소프트웨어 개발</div>
+                            <div><span class="career-tag">경력</span>SI 개발 보조 1년 2개월 · 소프트웨어 개발</div>
+                        </div>
                     </div>
                 </div>
 

@@ -9,6 +9,7 @@
     
     <script src="/static/js/sidebar-function.js" defer></script>
     <script src="/static/js/common-funtion.js" defer></script>
+    <script src="/static/js/career-input.js" defer></script>
     <title>Samsung Academy LXP - 관리자</title>
     <style>
         /* 훈련생 관리 섹션 */
@@ -517,6 +518,8 @@
                         <li class="submenu active_menu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user-trainee.html'">훈련생 관리</li>
                         <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user-instructor.html'">강사 관리</li>
                          <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/admin-user.html'">관리자 관리</li>
+                         <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/signup-approval.html'">가입 승인</li>
+                         <li class="submenu" onclick="event.stopPropagation(); location.href='/templates/admin/admin-02-user/course-approval.html'">과정 승인</li>
                     </ul>
                 </li>
                 <li data-page="/templates/admin/admin-04-evaluation/admin-evaluation-question-bank.html" onclick="handleMenuClick(this, '/templates/admin/admin-04-evaluation/admin-evaluation-question-bank.html')">
@@ -955,6 +958,27 @@
                         <span class="detail-label">전공</span>
                         <input type="text" class="detail-value detail-input" placeholder="전공을 입력하세요">
                     </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 경력 및 자격증 -->
+                <div class="detail-section">
+                    <h3>경력 및 자격증</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">등록 항목</span>
+                        <div class="detail-value career-list" id="careerList" data-careers="[]">
+                            <!-- career-input.js에서 동적으로 렌더링됩니다. -->
+                        </div>
+                    </div>
+                    <div class="detail-row career-add-wrap">
+                        <span class="detail-label"></span>
+                        <button type="button" class="btn btn-secondary" onclick="addCareerRow()">+ 항목 추가</button>
+                    </div>
+                    <p class="career-hint">
+                        선택한 <strong>관련 직종</strong>이 신청 과정의 훈련직종과 자동 대조되어, 과정 승인 화면의 적합도(경력 및 자격증 10점)로 반영됩니다.<br>
+                        동일 직종 10점 / 관련 직종 9점 / 그 외·미등록 8점
+                    </p>
                 </div>
 
                 <div class="divider"></div>

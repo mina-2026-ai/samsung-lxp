@@ -626,3 +626,82 @@ body.edit-mode .message-box:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(0, 105, 255, 0.1);
 }
+/* =========================
+   경력 및 자격증 입력 (과정 승인 적합성 자동 판정용)
+   ========================= */
+.career-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.career-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.career-row select.career-type {
+    width: 100px;
+    flex-shrink: 0;
+    height: 36px;
+}
+
+.career-row select.career-job {
+    width: 170px;
+    flex-shrink: 0;
+    height: 36px;
+}
+
+.career-row input.career-name {
+    flex: 1;
+}
+
+.career-row .btn-career-del {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 34px;
+    height: 36px;
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.career-row .btn-career-del:hover {
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.career-add-wrap {
+    margin-top: 6px;
+}
+
+.career-hint {
+    font-size: 12px;
+    color: var(--color-font-gray-light);
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.career-readonly {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--color-font-gray);
+}
+
+.career-readonly .career-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+    background-color: var(--color-light-primary);
+    color: var(--color-primary);
+}
